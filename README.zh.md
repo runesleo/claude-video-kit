@@ -45,6 +45,10 @@ npm run demo   # 仅适用于带 macOS say 的免 key 演示；自动创建时�
 
 # npm script 只是薄封装，直接跑底层命令等价：
 #   node scripts/video-explainer.mjs demo --output /tmp/video-explainer-first-success
+#
+# 脚手架新建本地项目（brief + 分镜 + script + review 骨架）：
+#   npm run init -- my-video
+#   # 或：node scripts/kit.mjs init my-video
 ```
 
 免 key 的 `demo` 在 **macOS** 上使用本仓库 Remotion 回退：自带 `say` 配音、按脚本时间生成演示字幕，输出 1080×1920 视频并跑客观检查，不会调用付费 API 或上传。**这不是可直接发布的成片**：演示不会运行独立的最终视频审核。真实项目如选择 `legacy_remotion`，需先准备动态分镜，再 `review`、`render`；十一项渲染前审稿任一 `fix` / `block` / 缺失 / 过期都会阻止渲染。审核者判断内容是否通过，程序仅强制留痕与流程。其他制作策略不强制生成旧管线中间文件，但仍需验收最终 MP4 和发布前门禁。
@@ -247,7 +251,7 @@ Remotion 渲染阶段直接烧进画面的，不走 srt，所以大部分用户�
 
 **工具化**
 - [ ] 非程序员也能用的 Web UI
-- [ ] `kit init` 脚手架命令 — 不用手动复制 examples
+- [x] `kit init` 脚手架命令 — 不用手动复制 examples
 
 **服务化**（规划中）
 - [ ] REST 接口 — POST 一份脚本，返回 MP4 文件

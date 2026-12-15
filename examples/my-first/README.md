@@ -1,7 +1,7 @@
 # Example: my-first
 
-A 10-second starter template — copy this folder, rewrite `script.json`,
-and you have your first video.
+Legacy 10-second `script.json` sample. For a current project scaffold, use
+`kit init` / `npm run init -- <dir>` instead of copying this folder.
 
 ## Run
 

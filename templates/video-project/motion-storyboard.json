@@ -1,0 +1,54 @@
+{
+  "schema": "motion-storyboard/v1",
+  "title": "__TITLE__",
+  "scenes": [
+    {
+      "id": "S01",
+      "duration_hint_s": 5,
+      "information_purpose": "Establish the single claim the viewer must remember.",
+      "visual_metaphor": "A title threshold that unlocks once the claim is stated.",
+      "motion_grammar": ["threshold", "unlock", "focus"],
+      "why_motion_beats_card": "The unlock shows readiness to explain rather than listing a static headline.",
+      "three_d": {
+        "used": false,
+        "reason": "A claim threshold is one-dimensional and does not need depth."
+      }
+    },
+    {
+      "id": "S02",
+      "duration_hint_s": 6,
+      "information_purpose": "Show why motion explains the idea better than a static panel.",
+      "visual_metaphor": "A timeline whose gap stretches to reveal causal delay.",
+      "motion_grammar": ["timeline", "stretch", "flow"],
+      "why_motion_beats_card": "Changing distance makes elapsed delay visible instead of merely naming it.",
+      "three_d": {
+        "used": false,
+        "reason": "The time relationship is planar and readable without depth."
+      }
+    },
+    {
+      "id": "S03",
+      "duration_hint_s": 6,
+      "information_purpose": "Show the review gate that must pass before expensive render work.",
+      "visual_metaphor": "A branching path that converges only when every check unlocks.",
+      "motion_grammar": ["gating", "converge", "lock"],
+      "why_motion_beats_card": "The converging gate shows that render is blocked until checks open together.",
+      "three_d": {
+        "used": false,
+        "reason": "A decision gate is a 2D process diagram; depth would not add information."
+      }
+    },
+    {
+      "id": "S04",
+      "duration_hint_s": 5,
+      "information_purpose": "Close with the local-only outcome the viewer should expect.",
+      "visual_metaphor": "A sealed local artifact that never leaves the machine by itself.",
+      "motion_grammar": ["assemble", "lock", "highlight"],
+      "why_motion_beats_card": "Assembling then locking the artifact shows containment better than a bullet saying local only.",
+      "three_d": {
+        "used": false,
+        "reason": "Containment is a boundary concept, not a spatial topology problem."
+      }
+    }
+  ]
+}

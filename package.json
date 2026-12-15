@@ -3,6 +3,9 @@
   "version": "0.3.0-rc.3",
   "private": true,
   "type": "module",
+  "bin": {
+    "kit": "./scripts/kit.mjs"
+  },
   "scripts": {
     "test": "npm run test:node && npm run test:release-gate",
     "test:node": "node --test tests/*.test.mjs",
@@ -13,6 +16,7 @@
     "check:remotion": "cd remotion && npx tsc --noEmit",
     "doctor": "node scripts/video-explainer.mjs doctor",
     "demo": "node scripts/video-explainer.mjs demo",
+    "init": "node scripts/kit.mjs init",
     "verify": "node scripts/verify-shorts.mjs",
     "release-gate": "python3 scripts/video_release_gate.py"
   },
