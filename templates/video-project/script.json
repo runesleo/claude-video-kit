@@ -1,0 +1,39 @@
+{
+  "title": "__TITLE__",
+  "preset": "shorts",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "__TITLE__",
+      "subtitle": "Rewrite this starter",
+      "voice_text": "Rewrite this starter into your own vertical explainer."
+    },
+    {
+      "type": "text",
+      "textMode": "hero",
+      "text": "Motion carries the argument",
+      "voice_text": "Plan information movement before writing slide copy."
+    },
+    {
+      "type": "text",
+      "text": "Review before expensive render",
+      "voice_text": "Independent review must pass before narration and Remotion start."
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "code": "kit init my-video\nnode scripts/video-explainer.mjs review my-video",
+      "voice_text": "Scaffold the project, then complete review before rendering."
+    },
+    {
+      "type": "cover",
+      "title": "Local MP4 only",
+      "subtitle": "No upload from this kit",
+      "voice_text": "Keep the result local until you intentionally publish elsewhere.",
+      "endCard": true
+    }
+  ]
+}

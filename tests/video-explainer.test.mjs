@@ -576,7 +576,8 @@ test('release-candidate version, commands, changelog, and bilingual entrypoints 
   assert.equal(marketplace.plugins[0].version, rootPackage.version)
   assert.equal(rootPackage.version, '0.3.0-rc.3')
   assert.equal(remotionPackage.version, rootPackage.version)
-  for (const name of ['test', 'check', 'doctor', 'demo']) assert.equal(typeof rootPackage.scripts[name], 'string')
+  for (const name of ['test', 'check', 'doctor', 'demo', 'init']) assert.equal(typeof rootPackage.scripts[name], 'string')
+  assert.equal(rootPackage.bin?.kit, './scripts/kit.mjs')
 
   const changelog = await readFile(join(process.cwd(), 'CHANGELOG.md'), 'utf8')
   assert.match(changelog, /0\.3\.0-rc\.3/)

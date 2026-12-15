@@ -1,0 +1,50 @@
+{
+  "author": "project-author",
+  "reviewer": "REPLACE_WITH_INDEPENDENT_REVIEWER",
+  "checks": {
+    "facts": {
+      "status": "fix",
+      "notes": "Replace after an independent reviewer checks every claim against sources."
+    },
+    "structure": {
+      "status": "fix",
+      "notes": "Replace after confirming problem, explanation, and close are explicit."
+    },
+    "duration": {
+      "status": "fix",
+      "notes": "Replace after estimating spoken duration for the target short length."
+    },
+    "visual_feasibility": {
+      "status": "fix",
+      "notes": "Replace after confirming every slide maps to an existing composition."
+    },
+    "hierarchy": {
+      "status": "fix",
+      "notes": "Replace after confirming one primary message per slide."
+    },
+    "simplicity": {
+      "status": "fix",
+      "notes": "Replace after removing any decoration that is not required to understand the claim."
+    },
+    "clarity": {
+      "status": "fix",
+      "notes": "Replace after confirming type, spacing, and contrast communicate reading order."
+    },
+    "legibility": {
+      "status": "fix",
+      "notes": "Replace after confirming text volume fits a mobile-first 9:16 frame."
+    },
+    "craft": {
+      "status": "fix",
+      "notes": "Replace after confirming the script stays inside the kit design system."
+    },
+    "privacy": {
+      "status": "fix",
+      "notes": "Replace after confirming no personal data, secrets, paths, or private assets."
+    },
+    "copyright": {
+      "status": "fix",
+      "notes": "Replace after confirming only owned or licensed copy and generated visuals."
+    }
+  }
+}

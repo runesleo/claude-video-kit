@@ -2,6 +2,10 @@
 
 All notable local release-candidate changes are recorded here. A version entry does not imply that a tag, GitHub Release, or package publication exists.
 
+## Unreleased
+
+- Add `kit init` (`npm run init` / `bin.kit`) to scaffold a local video project from `templates/video-project` without copying examples by hand. Starter includes brief, script, motion storyboard, and a non-passing review-input skeleton.
+
 ## 0.3.0-rc.3 — 2026-11-22
 
 - Fix side-effect-free `--help` across CLI commands, especially `demo --help`, with regression coverage.
