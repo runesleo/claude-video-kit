@@ -29,7 +29,7 @@ The storyboard comes first for production work. `script.json` is the narrated im
 }
 ```
 
-Use existing slide types: `cover`, `text`, `code`, `content`, `table`, `formula`, `transition`, or `numberHero`. Do not add a new composition for the canonical first success.
+Use existing slide types: `cover`, `text`, `code`, `content`, `diff`, `table`, `formula`, `transition`, `numberHero`, or `chart`. Do not add a new composition for the canonical first success.
 
 ## Storyboard-to-script rule
 

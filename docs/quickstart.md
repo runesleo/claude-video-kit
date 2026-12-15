@@ -42,7 +42,16 @@ Start with [the Agent Skill](../skills/video-explainer/SKILL.md). It chooses amo
 2. `agent_orchestrated`: the agent chooses tools; tool availability and results vary.
 3. `legacy_remotion`: the repository's local, repeatable TTS → alignment → Remotion fallback.
 
-For `legacy_remotion`, prepare a `motion-storyboard.json` and a project `script.json` with the independent review input **before** rendering. The standard commands are:
+For `legacy_remotion`, scaffold a project directory first, then prepare a
+`motion-storyboard.json` and a project `script.json` with the independent review
+input **before** rendering:
+
+```bash
+npm run init -- my-video
+# or: node scripts/kit.mjs init my-video --title "My video"
+```
+
+The standard commands are:
 
 ```bash
 node scripts/video-explainer.mjs review <project> --input <project>/review-input.json

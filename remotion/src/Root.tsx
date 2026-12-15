@@ -10,6 +10,7 @@ import { CoverSlide } from "./compositions/CoverSlide";
 import { TextSlide } from "./compositions/TextSlide";
 import { CodeSlide } from "./compositions/CodeSlide";
 import { ContentSlide } from "./compositions/ContentSlide";
+import { DiffSlide, DiffSide } from "./compositions/DiffSlide";
 import { TableSlide, TableCell } from "./compositions/TableSlide";
 import { FormulaSlide, FormulaGroup } from "./compositions/FormulaSlide";
 import { TransitionSlide } from "./compositions/TransitionSlide";
@@ -19,6 +20,8 @@ import { RangeSpan, SpanRow } from "./compositions/charts/RangeSpan";
 import { Scatter, Pt } from "./compositions/charts/Scatter";
 import { DualColumn, DualGroup } from "./compositions/charts/DualColumn";
 import { ThresholdGrid, ThresholdCell } from "./compositions/charts/ThresholdGrid";
+import { ChartSlide, ChartItem } from "./compositions/charts/ChartSlide";
+import type { ChartKind } from "./compositions/charts/chartGeometry";
 import { CaptionsLayer, CaptionPosition } from "./compositions/CaptionsLayer";
 import { BrandConfig } from "./compositions/BrandedSlideLayout";
 import { Preset, resolvePreset } from "./presets";
@@ -34,6 +37,7 @@ import { OkxAspDemo, defaultOkxAspDemoProps, type OkxAspDemoProps } from "./ui-k
  *
  * Rich slide types (branded, animated, built for data-heavy videos):
  *   content    — title + optional badge + bullets or body
+ *   diff       — Schoger-style before/after comparison panels
  *   table      — title + headers + rows (with number-rolling animation)
  *   formula    — title + groups of colored token pills
  *   transition — big centered title + optional bullets
@@ -47,10 +51,12 @@ type SlideMeta = {
     | "text"
     | "code"
     | "content"
+    | "diff"
     | "table"
     | "formula"
     | "transition"
     | "numberHero"
+    | "chart"
     | "barCompare"
     | "rangeSpan"
     | "scatter"
@@ -96,6 +102,10 @@ type SlideMeta = {
   /** CN 平台版：按中国平台版规则去掉 TG 等信号入口 */
   cnPlatform?: boolean;
 
+  // diff (Schoger-style before/after)
+  before?: DiffSide;
+  after?: DiffSide;
+
   // table
   tableData?: {
     headers: string[];
@@ -104,14 +114,16 @@ type SlideMeta = {
     animateNumbers?: boolean;
   };
 
-  // charts (barCompare / rangeSpan / scatter) — data-visualisation slide types.
+  // charts (chart / barCompare / rangeSpan / scatter) — data-visualisation slide types.
   // Added 2026-08-18: the pipeline previously had no chart primitives at all,
   // so decks whose gate demanded "~70% real data visualisation" could only ship
   // text and text-laid-out tables. Declaring one of these types is now the
   // supported way to satisfy that requirement.
+  // `chart` (animated SVG bar/line) is the generic README roadmap composition.
   chart?: {
-    // barCompare
-    items?: BarItem[];
+    // chart (animated SVG) + barCompare
+    kind?: ChartKind;
+    items?: Array<BarItem | ChartItem>;
     unit?: string;
     decimals?: number;
     // rangeSpan
@@ -271,6 +283,18 @@ const Main: React.FC<Metadata> = (meta) => {
                 fontScale={fontScale}
               />
             )}
+            {slide.type === "diff" && slide.before && slide.after && (
+              <DiffSlide
+                slideNumber={slideNumber}
+                totalSlides={total}
+                durationInFrames={slide.durationInFrames}
+                brand={meta.brand}
+                title={slide.title ?? ""}
+                before={slide.before}
+                after={slide.after}
+                fontScale={fontScale}
+              />
+            )}
             {slide.type === "table" && slide.tableData && (
               <TableSlide
                 slideNumber={slideNumber}
@@ -304,6 +328,19 @@ const Main: React.FC<Metadata> = (meta) => {
                 brand={meta.brand}
                 title={slide.title ?? ""}
                 bullets={slide.bullets}
+              />
+            )}
+            {slide.type === "chart" && slide.chart?.items && (
+              <ChartSlide
+                slideNumber={slideNumber}
+                totalSlides={total}
+                title={slide.title ?? ""}
+                subtitle={slide.subtitle}
+                footnote={slide.footnote}
+                kind={slide.chart.kind}
+                items={slide.chart.items}
+                unit={slide.chart.unit}
+                decimals={slide.chart.decimals}
               />
             )}
             {slide.type === "barCompare" && slide.chart?.items && (

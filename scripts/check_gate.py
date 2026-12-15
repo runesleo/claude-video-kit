@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 # Types that put real, data-driven graphics on screen.
-CHART_TYPES = {"barCompare", "rangeSpan", "scatter", "dualColumn", "thresholdGrid"}
+CHART_TYPES = {"chart", "barCompare", "rangeSpan", "scatter", "dualColumn", "thresholdGrid"}
 # 结构镜：开场、结尾、转场。每条片子必有，不是"本可用图表却用了文字"。
 # 把它们计入纯文字卡会让任何片子都超标 —— 一条 15 镜的片子光开场+结尾+转场就占 20%。
 STRUCTURAL_TYPES = {"cover", "transition"}
@@ -27,6 +27,10 @@ STRUCTURAL_TYPES = {"cover", "transition"}
 TEXT_TYPES = {"content", "text", "code"}
 # Tables sit in between: real numbers, but laid out as text.
 TABLE_TYPES = {"table", "formula"}
+# Schoger-style before/after panels — visual comparison, not a chart and not a
+# pure text card. Intentionally omitted from CHART_TYPES / TEXT_TYPES so gate
+# percentages neither reward nor punish them as the wrong kind of slide.
+DIFF_TYPES = {"diff"}
 
 
 def parse_gate(gate_path: Path) -> dict:
@@ -75,6 +79,7 @@ def main() -> int:
     texts = [s for s in slides if s.get("type") in TEXT_TYPES]
     tables = [s for s in slides if s.get("type") in TABLE_TYPES]
     structural = [s for s in slides if s.get("type") in STRUCTURAL_TYPES]
+    diffs = [s for s in slides if s.get("type") in DIFF_TYPES]
 
     chart_pct = len(charts) / n * 100
     text_pct = len(texts) / n * 100
@@ -84,6 +89,7 @@ def main() -> int:
     print(f"镜数 {n} · 图表 {len(charts)} ({chart_pct:.0f}%) · "
           f"表格/公式 {len(tables)} ({len(tables)/n*100:.0f}%) · "
           f"纯文字 {len(texts)} ({text_pct:.0f}%) · "
+          f"对比 {len(diffs)} · "
           f"结构镜 {len(structural)}（开场/结尾/转场，不计入纯文字卡）")
     if not gate:
         print("PREPRODUCTION-GATE.md 未声明画面构成 → 无约束可检")

@@ -45,6 +45,10 @@ npm run demo   # 仅适用于带 macOS say 的免 key 演示；自动创建时�
 
 # npm script 只是薄封装，直接跑底层命令等价：
 #   node scripts/video-explainer.mjs demo --output /tmp/video-explainer-first-success
+#
+# 脚手架新建本地项目（brief + 分镜 + script + review 骨架）：
+#   npm run init -- my-video
+#   # 或：node scripts/kit.mjs init my-video
 ```
 
 免 key 的 `demo` 在 **macOS** 上使用本仓库 Remotion 回退：自带 `say` 配音、按脚本时间生成演示字幕，输出 1080×1920 视频并跑客观检查，不会调用付费 API 或上传。**这不是可直接发布的成片**：演示不会运行独立的最终视频审核。真实项目如选择 `legacy_remotion`，需先准备动态分镜，再 `review`、`render`；十一项渲染前审稿任一 `fix` / `block` / 缺失 / 过期都会阻止渲染。审核者判断内容是否通过，程序仅强制留痕与流程。其他制作策略不强制生成旧管线中间文件，但仍需验收最终 MP4 和发布前门禁。
@@ -136,6 +140,8 @@ cp .env.example .env   # 可选：只有主动选用对应供应商时才填写
 | `text` | 文字 + 旁白 | `text`, `voice_text` | `voice`、`textMode`（`"hero"` 大字钩子）、`textReveal`（`"spring"` \| `"typewriter"`）、`accentColor` |
 | `code` | 代码展示 + 旁白 | `code`, `language`, `voice_text` | `voice` |
 | `numberHero` | 大数字数据钩子（短视频） | `heroValue` | `heroLabel`、`heroBadge`、`heroPrefix`、`heroSuffix`、`heroAccentColor` |
+| `chart` | 数据 → 动画 SVG（柱状 / 折线） | `title`、`chart.items` | `subtitle`、`footnote`、`chart.kind`（`"bar"` \| `"line"`）、`chart.unit`、`chart.decimals`、`voice_text` |
+| `diff` | Before/after 对比（Schoger 风） | `title`、`before`、`after` | `before`/`after`：`label`、`eyebrow`、`items` 或 `body` |
 
 **`voice_text`** 是旁白文案，与屏幕上的 `text` 分离。**`voice`** 是在所选配音后端支持时使用的逐镜声音覆盖（Fish Audio 支持；不要假定所有后端表现一致）。
 
@@ -149,6 +155,7 @@ Phase 1 加了竖屏短视频管线：1080×1920 画布，密集运动，大字 
 
 - **`examples/my-first/`** — 3 个 slide 的旧版 `script.json` 示例，并不是新版可直接生产渲染的完整项目；第一次出片请使用 `npm run demo`。
 - **`examples/schoger-demo/`** — [我在 X 上发的第一条 AI 视频](https://x.com/runes_leo)的脚本。当作"真实成品长什么样"的参考留着（不含素材，只有脚本）。
+- **`examples/diff-demo/`** — `diff`（before/after）slide 的 schema 参考。
 
 ## 历史验证（v0.1）
 
@@ -241,13 +248,13 @@ Remotion 渲染阶段直接烧进画面的，不走 srt，所以大部分用户�
 - [ ] v0.5 — 多人对话（一条脚本多个声音）
 
 **新的 slide 类型**
-- [ ] 图表 slide（数据 → 动画 SVG）
-- [ ] 对比 slide（before/after 那种 Schoger 风）
+- [x] 图表 slide（数据 → 动画 SVG）
+- [x] 对比 slide（before/after 那种 Schoger 风）
 - [ ] 流程图 slide（Mermaid → 动画展开）
 
 **工具化**
 - [ ] 非程序员也能用的 Web UI
-- [ ] `kit init` 脚手架命令 — 不用手动复制 examples
+- [x] `kit init` 脚手架命令 — 不用手动复制 examples
 
 **服务化**（规划中）
 - [ ] REST 接口 — POST 一份脚本，返回 MP4 文件
