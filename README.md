@@ -231,22 +231,43 @@ need, skip the rest.
 
 ## Roadmap
 
+Help a creator go from an empty directory to a playable short video they can edit.
+
+### Now
+
+- [ ] Test the proposed initializer from a clean directory. Render the sample and verify that existing project files are protected.
+- [ ] Render a chart and a before-and-after comparison in one sample. Check values, long captions, audio sync and readability at phone size.
+
+Verify the same revision against these checks. Where a candidate already exists, test it before starting another implementation.
+
+### Next
+
+After two real uses, improve the step that costs creators the most time.
+
+### Later
+
+Require demand and cost evidence for generated media, multiple voices, browser editing or hosted rendering.
+
+### Previous milestones and proposals
+
+Unscheduled ideas below need evidence of demand.
+
 **Pipeline**
-- [ ] v0.3 — AI-generated B-roll clips (SDXL / video models for visual variety)
-- [ ] v0.4 — Auto cover image generator (1080×1920, platform-aware)
-- [ ] v0.5 — Multi-voice conversations (multiple voice IDs per script)
+- v0.3 — AI-generated B-roll clips (SDXL / video models for visual variety)
+- v0.4 — Auto cover image generator (1080×1920, platform-aware)
+- v0.5 — Multi-voice conversations (multiple voice IDs per script)
 
 **Compositions**
-- [ ] Chart slide (render data as animated SVG)
-- [ ] Diff slide (before/after comparison, Schoger-style)
-- [ ] Diagram slide (Mermaid → animated reveal)
+- Chart slide (render data as animated SVG)
+- Diff slide (before/after comparison, Schoger-style)
+- Diagram slide (Mermaid → animated reveal)
 
 **Tooling**
-- [ ] Web UI — non-coders can edit scripts in a browser
-- [ ] `kit init` CLI — scaffold new video projects without copying examples
+- Web UI — non-coders can edit scripts in a browser
+- `kit init` CLI — scaffold new video projects without copying examples
 
 **API** (planned)
-- [ ] REST endpoint for render-as-a-service — POST a script, receive an MP4
+- REST endpoint for render-as-a-service — POST a script, receive an MP4
 
 ## About the author
 
