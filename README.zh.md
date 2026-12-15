@@ -136,6 +136,7 @@ cp .env.example .env   # 可选：只有主动选用对应供应商时才填写
 | `text` | 文字 + 旁白 | `text`, `voice_text` | `voice`、`textMode`（`"hero"` 大字钩子）、`textReveal`（`"spring"` \| `"typewriter"`）、`accentColor` |
 | `code` | 代码展示 + 旁白 | `code`, `language`, `voice_text` | `voice` |
 | `numberHero` | 大数字数据钩子（短视频） | `heroValue` | `heroLabel`、`heroBadge`、`heroPrefix`、`heroSuffix`、`heroAccentColor` |
+| `chart` | 数据 → 动画 SVG（柱状 / 折线） | `title`、`chart.items` | `subtitle`、`footnote`、`chart.kind`（`"bar"` \| `"line"`）、`chart.unit`、`chart.decimals`、`voice_text` |
 
 **`voice_text`** 是旁白文案，与屏幕上的 `text` 分离。**`voice`** 是在所选配音后端支持时使用的逐镜声音覆盖（Fish Audio 支持；不要假定所有后端表现一致）。
 
@@ -241,7 +242,7 @@ Remotion 渲染阶段直接烧进画面的，不走 srt，所以大部分用户�
 - [ ] v0.5 — 多人对话（一条脚本多个声音）
 
 **新的 slide 类型**
-- [ ] 图表 slide（数据 → 动画 SVG）
+- [x] 图表 slide（数据 → 动画 SVG）
 - [ ] 对比 slide（before/after 那种 Schoger 风）
 - [ ] 流程图 slide（Mermaid → 动画展开）
 

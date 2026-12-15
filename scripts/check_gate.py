@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 # Types that put real, data-driven graphics on screen.
-CHART_TYPES = {"barCompare", "rangeSpan", "scatter", "dualColumn", "thresholdGrid"}
+CHART_TYPES = {"chart", "barCompare", "rangeSpan", "scatter", "dualColumn", "thresholdGrid"}
 # 结构镜：开场、结尾、转场。每条片子必有，不是"本可用图表却用了文字"。
 # 把它们计入纯文字卡会让任何片子都超标 —— 一条 15 镜的片子光开场+结尾+转场就占 20%。
 STRUCTURAL_TYPES = {"cover", "transition"}
