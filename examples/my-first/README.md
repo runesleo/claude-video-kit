@@ -13,5 +13,5 @@ Output: `out/full.mp4` (1080×1920).
 
 ## Compare
 
-- `examples/my-first/` — minimal 3-slide template (this folder, copy and edit)
+- `examples/my-first/` — legacy 3-slide `script.json` sample (prefer `kit init` for new work)
 - `examples/schoger-demo/` — a real video that was actually shipped, kept as a worked example
