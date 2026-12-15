@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "npm run test:node && npm run test:release-gate",
-    "test:node": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:node": "node --test tests/*.test.mjs",
     "test:release-gate": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
     "check": "npm test && npm run check:shell && npm run check:python && npm run check:remotion",
     "check:shell": "bash -n scripts/render.sh scripts/prepend-cover.sh",

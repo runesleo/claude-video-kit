@@ -1,33 +1,54 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { spawnSync } from 'node:child_process'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const geometryUrl = pathToFileURL(
-  join(root, 'remotion/src/compositions/charts/chartGeometry.ts'),
-).href
 
-const {
-  layoutBars,
-  linePoints,
-  polylinePath,
-  polylineLength,
-  maxChartValue,
-  chartToneColor,
-  DEFAULT_CHART_PLOT,
-} = await import(geometryUrl)
+async function loadChartGeometry() {
+  const source = await readFile(
+    join(root, 'remotion/src/compositions/charts/chartGeometry.ts'),
+    'utf8',
+  )
+  const tsImport = await import(pathToFileURL(
+    join(root, 'remotion/node_modules/typescript/lib/typescript.js'),
+  ))
+  const ts = tsImport.default ?? tsImport
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.ESNext,
+      target: ts.ScriptTarget.ES2022,
+    },
+  }).outputText
 
-test('maxChartValue never returns below 1', () => {
+  const dir = await mkdtemp(join(tmpdir(), 'chart-geom-'))
+  const modulePath = join(dir, 'chartGeometry.mjs')
+  await writeFile(modulePath, compiled)
+  const mod = await import(pathToFileURL(modulePath))
+  return { mod, cleanup: () => rm(dir, { recursive: true, force: true }) }
+}
+
+test('chart geometry helpers layout bars and draw polylines', async (t) => {
+  const { mod, cleanup } = await loadChartGeometry()
+  t.after(cleanup)
+
+  const {
+    layoutBars,
+    linePoints,
+    polylinePath,
+    polylineLength,
+    maxChartValue,
+    chartToneColor,
+    DEFAULT_CHART_PLOT,
+  } = mod
+
   assert.equal(maxChartValue([]), 1)
   assert.equal(maxChartValue([{ label: 'a', value: 0 }]), 1)
   assert.equal(maxChartValue([{ label: 'a', value: 12 }, { label: 'b', value: 4 }]), 12)
-})
 
-test('layoutBars places bars inside the plot and scales heights', () => {
   const items = [
     { label: 'A', value: 50 },
     { label: 'B', value: 100 },
@@ -40,23 +61,18 @@ test('layoutBars places bars inside the plot and scales heights', () => {
     bars[1].x + bars[1].width <=
       DEFAULT_CHART_PLOT.width - DEFAULT_CHART_PLOT.padRight + 0.01,
   )
-})
 
-test('line path helpers produce a drawable polyline', () => {
-  const items = [
+  const points = linePoints([
     { label: 'Q1', value: 10 },
     { label: 'Q2', value: 20 },
     { label: 'Q3', value: 15 },
-  ]
-  const points = linePoints(items)
+  ])
   assert.equal(points.length, 3)
   const d = polylinePath(points)
   assert.match(d, /^M /)
   assert.match(d, / L /)
   assert.ok(polylineLength(points) > 0)
-})
 
-test('chartToneColor is exhaustive for known tones', () => {
   const palette = {
     accent: '#a',
     invalid: '#i',
