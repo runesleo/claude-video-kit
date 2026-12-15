@@ -33,7 +33,7 @@ unless the entire video is off-brand on purpose.
 | `#0a0a0f` | `BrandedSlideLayout` page bg (deepest)                       |
 | `#0b0b0f` | `CodeSlide`, `TextSlide` page bg                             |
 | `#0d1117` / `#111318` | `TableSlide` zebra rows                          |
-| `#16161e` | `CodeSlide` content card                                     |
+| `#16161e` | `CodeSlide` content card · `DiffSlide` before/after panels   |
 
 Cover uses a gradient: `linear-gradient(180deg, #0b0b0f 0%, #1a1a25 100%)`.
 
@@ -44,7 +44,7 @@ Cover uses a gradient: `linear-gradient(180deg, #0b0b0f 0%, #1a1a25 100%)`.
 | Stop      | Use                                                  |
 |-----------|------------------------------------------------------|
 | `#fff`    | Cover title, TextSlide caption-on-bg                 |
-| `#f9fafb` | Rich-slide titles (content / table / formula / transition) |
+| `#f9fafb` | Rich-slide titles (content / diff / table / formula / transition) |
 | `#e5e7eb` | Body / bullet text                                   |
 | `#9ca3af` | Subtitles, secondary labels, brand URL line          |
 | `#6b7280` | Code header, tertiary labels                         |
@@ -73,7 +73,7 @@ new slide kind (e.g. handwriting, display).
 | 96   | CoverSlide title (the only place this big)                     |
 | 72   | TextSlide title                                                |
 | 64   | TransitionSlide title                                          |
-| 52   | Rich-slide titles: content / table / formula                   |
+| 52   | Rich-slide titles: content / diff / table / formula            |
 | 48   | TextSlide body-on-card                                         |
 | 44   | CodeSlide code body                                            |
 | 40   | CoverSlide subtitle                                            |
@@ -94,7 +94,8 @@ wrong problem. Pick the nearest existing size first.
 
 ## 3. Slide types
 
-The pipeline has **7 slide types**. Two tiers:
+The pipeline has **8 branded/core slide types** below (plus chart types registered
+separately in `Root.tsx`). Two tiers:
 
 ### Core (minimal, generic)
 
@@ -109,6 +110,7 @@ The pipeline has **7 slide types**. Two tiers:
 | Type        | Schema                                                                           | Use when                                       |
 |-------------|----------------------------------------------------------------------------------|------------------------------------------------|
 | `content`   | `title`, `badge?`, `bullets?` OR `body`, `brand?`                                | Bullet lists with a numeric/colored badge.     |
+| `diff`      | `title`, `before: { label?, eyebrow?, items? \| body }`, `after: { … }`          | Schoger-style before/after UI tips.            |
 | `table`     | `title`, `tableData: { headers, rows }`                                          | 3+ rows of comparison or metrics.              |
 | `formula`   | `title`, `formulaGroups: [{ label, tokens, color }]`                             | Decomposing a quantity into colored components.|
 | `transition`| `title`, `bullets?`, `bulletColor?`                                              | Chapter break or "now we're switching to ___". |
@@ -117,6 +119,8 @@ Rules:
 
 - Don't reach for `content` when `text` will do — fewer slide types per
   video reads tighter.
+- `diff` always pairs warning red (`#ef4444`) on Before with accent green
+  (`#4fae50`) on After. Don't recolor the semantic sides for decoration.
 - `formula` color must come from the 5-token palette (green/blue/red/gold/orange).
   Don't introduce a 6th color just because you have a 6th category.
 - `table` rows render with a NumberTicker animation. Don't put non-numeric

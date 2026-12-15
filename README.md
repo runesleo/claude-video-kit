@@ -143,6 +143,7 @@ That's it. No video editor, no recording gear, no timeline.
 | `text` | Narrated text slide | `text`, `voice_text` | `voice`, `textMode` (`"hero"` for big-font shorts hook), `textReveal` (`"spring"` \| `"typewriter"`), `accentColor` |
 | `code` | Code-as-video blocks | `code`, `language`, `voice_text` | `voice` |
 | `numberHero` | Big-number data hook (shorts) | `heroValue` | `heroLabel`, `heroBadge`, `heroPrefix`, `heroSuffix`, `heroAccentColor` |
+| `diff` | Before/after comparison (Schoger-style) | `title`, `before`, `after` | `before`/`after`: `label`, `eyebrow`, `items` or `body` |
 
 **`voice_text`** is the narration script — kept separate from on-screen `text` so your voice-over can be more natural than what the slide shows. **`voice`** can override a per-slide provider voice where the selected backend supports it (including Fish Audio); do not assume the override behaves identically across backends.
 
@@ -156,6 +157,7 @@ Phase 1 adds a vertical short-video pipeline: 1080×1920 canvas, dense motion, b
 
 - **`examples/my-first/`** — a legacy 3-slide `script.json` example, not a current production-ready project. For a first run, use the guarded `npm run demo` path.
 - **`examples/schoger-demo/`** — the script behind [my first AI-generated short on X](https://x.com/runes_leo). A worked example of a real shipped video, kept for reference (assets not included, only the script).
+- **`examples/diff-demo/`** — schema reference for the `diff` (before/after) slide type.
 
 ## Historical verification (v0.1)
 
@@ -238,7 +240,7 @@ need, skip the rest.
 
 **Compositions**
 - [ ] Chart slide (render data as animated SVG)
-- [ ] Diff slide (before/after comparison, Schoger-style)
+- [x] Diff slide (before/after comparison, Schoger-style)
 - [ ] Diagram slide (Mermaid → animated reveal)
 
 **Tooling**

@@ -10,6 +10,7 @@ import { CoverSlide } from "./compositions/CoverSlide";
 import { TextSlide } from "./compositions/TextSlide";
 import { CodeSlide } from "./compositions/CodeSlide";
 import { ContentSlide } from "./compositions/ContentSlide";
+import { DiffSlide, DiffSide } from "./compositions/DiffSlide";
 import { TableSlide, TableCell } from "./compositions/TableSlide";
 import { FormulaSlide, FormulaGroup } from "./compositions/FormulaSlide";
 import { TransitionSlide } from "./compositions/TransitionSlide";
@@ -34,6 +35,7 @@ import { OkxAspDemo, defaultOkxAspDemoProps, type OkxAspDemoProps } from "./ui-k
  *
  * Rich slide types (branded, animated, built for data-heavy videos):
  *   content    — title + optional badge + bullets or body
+ *   diff       — Schoger-style before/after comparison panels
  *   table      — title + headers + rows (with number-rolling animation)
  *   formula    — title + groups of colored token pills
  *   transition — big centered title + optional bullets
@@ -47,6 +49,7 @@ type SlideMeta = {
     | "text"
     | "code"
     | "content"
+    | "diff"
     | "table"
     | "formula"
     | "transition"
@@ -95,6 +98,10 @@ type SlideMeta = {
   badgeGradient?: [string, string];
   /** CN 平台版：按中国平台版规则去掉 TG 等信号入口 */
   cnPlatform?: boolean;
+
+  // diff (Schoger-style before/after)
+  before?: DiffSide;
+  after?: DiffSide;
 
   // table
   tableData?: {
@@ -268,6 +275,18 @@ const Main: React.FC<Metadata> = (meta) => {
                 body={slide.body}
                 badge={slide.badge}
                 badgeGradient={slide.badgeGradient}
+                fontScale={fontScale}
+              />
+            )}
+            {slide.type === "diff" && slide.before && slide.after && (
+              <DiffSlide
+                slideNumber={slideNumber}
+                totalSlides={total}
+                durationInFrames={slide.durationInFrames}
+                brand={meta.brand}
+                title={slide.title ?? ""}
+                before={slide.before}
+                after={slide.after}
                 fontScale={fontScale}
               />
             )}

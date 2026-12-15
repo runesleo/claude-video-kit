@@ -1,0 +1,54 @@
+{
+  "title": "Diff slide demo (Schoger-style before/after)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "UI 对比一镜看懂",
+      "subtitle": "Diff slide · before / after",
+      "voice_text": "用一镜 before after 对比，把 UI 小改动讲清楚。"
+    },
+    {
+      "type": "diff",
+      "title": "按钮边框别用实色",
+      "before": {
+        "label": "Before",
+        "eyebrow": "实色边框",
+        "items": [
+          "border: 1px solid #000",
+          "叠阴影会糊成一团"
+        ]
+      },
+      "after": {
+        "label": "After",
+        "eyebrow": "透明 ring",
+        "items": [
+          "ring + 10% opacity",
+          "干净清晰，层次分明"
+        ]
+      },
+      "voice_text": "按钮边框别用实色，改成灰色加百分之十透明度的 ring。实色边框叠阴影会糊，透明 ring 干净很多。"
+    },
+    {
+      "type": "diff",
+      "title": "大标题字重别用最粗",
+      "before": {
+        "label": "Before",
+        "body": "字重 900，字间距默认，视觉发闷。"
+      },
+      "after": {
+        "label": "After",
+        "body": "字重 500–600，再收紧字间距，立刻精致。"
+      },
+      "voice_text": "大标题字重别用最粗的。试试五百到六百，再收紧字间距，视觉上精致很多。"
+    },
+    {
+      "type": "cover",
+      "title": "Before → After",
+      "subtitle": "一镜对比，少说废话",
+      "voice_text": "Before after 一镜对比，少说废话。"
+    }
+  ]
+}

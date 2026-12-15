@@ -136,6 +136,7 @@ cp .env.example .env   # 可选：只有主动选用对应供应商时才填写
 | `text` | 文字 + 旁白 | `text`, `voice_text` | `voice`、`textMode`（`"hero"` 大字钩子）、`textReveal`（`"spring"` \| `"typewriter"`）、`accentColor` |
 | `code` | 代码展示 + 旁白 | `code`, `language`, `voice_text` | `voice` |
 | `numberHero` | 大数字数据钩子（短视频） | `heroValue` | `heroLabel`、`heroBadge`、`heroPrefix`、`heroSuffix`、`heroAccentColor` |
+| `diff` | Before/after 对比（Schoger 风） | `title`、`before`、`after` | `before`/`after`：`label`、`eyebrow`、`items` 或 `body` |
 
 **`voice_text`** 是旁白文案，与屏幕上的 `text` 分离。**`voice`** 是在所选配音后端支持时使用的逐镜声音覆盖（Fish Audio 支持；不要假定所有后端表现一致）。
 
@@ -149,6 +150,7 @@ Phase 1 加了竖屏短视频管线：1080×1920 画布，密集运动，大字 
 
 - **`examples/my-first/`** — 3 个 slide 的旧版 `script.json` 示例，并不是新版可直接生产渲染的完整项目；第一次出片请使用 `npm run demo`。
 - **`examples/schoger-demo/`** — [我在 X 上发的第一条 AI 视频](https://x.com/runes_leo)的脚本。当作"真实成品长什么样"的参考留着（不含素材，只有脚本）。
+- **`examples/diff-demo/`** — `diff`（before/after）slide 的 schema 参考。
 
 ## 历史验证（v0.1）
 
@@ -242,7 +244,7 @@ Remotion 渲染阶段直接烧进画面的，不走 srt，所以大部分用户�
 
 **新的 slide 类型**
 - [ ] 图表 slide（数据 → 动画 SVG）
-- [ ] 对比 slide（before/after 那种 Schoger 风）
+- [x] 对比 slide（before/after 那种 Schoger 风）
 - [ ] 流程图 slide（Mermaid → 动画展开）
 
 **工具化**
