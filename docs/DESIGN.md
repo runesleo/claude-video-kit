@@ -94,8 +94,9 @@ wrong problem. Pick the nearest existing size first.
 
 ## 3. Slide types
 
-The pipeline has **8 branded/core slide types** below (plus chart types registered
-separately in `Root.tsx`). Two tiers:
+The pipeline has **9 branded/core slide types** below (including generic `chart`
+and `diff`; additional chart primitives are registered separately in `Root.tsx`).
+Two tiers:
 
 ### Core (minimal, generic)
 
@@ -114,6 +115,7 @@ separately in `Root.tsx`). Two tiers:
 | `table`     | `title`, `tableData: { headers, rows }`                                          | 3+ rows of comparison or metrics.              |
 | `formula`   | `title`, `formulaGroups: [{ label, tokens, color }]`                             | Decomposing a quantity into colored components.|
 | `transition`| `title`, `bullets?`, `bulletColor?`                                              | Chapter break or "now we're switching to ___". |
+| `chart`     | `title`, `chart: { items, kind?: "bar"\|"line", unit?, decimals? }`              | Generic animated SVG bar/line data chart.      |
 
 Rules:
 

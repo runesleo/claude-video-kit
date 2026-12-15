@@ -147,6 +147,7 @@ That's it. No video editor, no recording gear, no timeline.
 | `text` | Narrated text slide | `text`, `voice_text` | `voice`, `textMode` (`"hero"` for big-font shorts hook), `textReveal` (`"spring"` \| `"typewriter"`), `accentColor` |
 | `code` | Code-as-video blocks | `code`, `language`, `voice_text` | `voice` |
 | `numberHero` | Big-number data hook (shorts) | `heroValue` | `heroLabel`, `heroBadge`, `heroPrefix`, `heroSuffix`, `heroAccentColor` |
+| `chart` | Data as animated SVG (bar or line) | `title`, `chart.items` | `subtitle`, `footnote`, `chart.kind` (`"bar"` \| `"line"`), `chart.unit`, `chart.decimals`, `voice_text` |
 | `diff` | Before/after comparison (Schoger-style) | `title`, `before`, `after` | `before`/`after`: `label`, `eyebrow`, `items` or `body` |
 
 **`voice_text`** is the narration script — kept separate from on-screen `text` so your voice-over can be more natural than what the slide shows. **`voice`** can override a per-slide provider voice where the selected backend supports it (including Fish Audio); do not assume the override behaves identically across backends.
@@ -243,7 +244,7 @@ need, skip the rest.
 - [ ] v0.5 — Multi-voice conversations (multiple voice IDs per script)
 
 **Compositions**
-- [ ] Chart slide (render data as animated SVG)
+- [x] Chart slide (render data as animated SVG)
 - [x] Diff slide (before/after comparison, Schoger-style)
 - [ ] Diagram slide (Mermaid → animated reveal)
 

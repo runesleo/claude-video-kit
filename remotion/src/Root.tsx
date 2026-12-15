@@ -20,6 +20,8 @@ import { RangeSpan, SpanRow } from "./compositions/charts/RangeSpan";
 import { Scatter, Pt } from "./compositions/charts/Scatter";
 import { DualColumn, DualGroup } from "./compositions/charts/DualColumn";
 import { ThresholdGrid, ThresholdCell } from "./compositions/charts/ThresholdGrid";
+import { ChartSlide, ChartItem } from "./compositions/charts/ChartSlide";
+import type { ChartKind } from "./compositions/charts/chartGeometry";
 import { CaptionsLayer, CaptionPosition } from "./compositions/CaptionsLayer";
 import { BrandConfig } from "./compositions/BrandedSlideLayout";
 import { Preset, resolvePreset } from "./presets";
@@ -54,6 +56,7 @@ type SlideMeta = {
     | "formula"
     | "transition"
     | "numberHero"
+    | "chart"
     | "barCompare"
     | "rangeSpan"
     | "scatter"
@@ -111,14 +114,16 @@ type SlideMeta = {
     animateNumbers?: boolean;
   };
 
-  // charts (barCompare / rangeSpan / scatter) — data-visualisation slide types.
+  // charts (chart / barCompare / rangeSpan / scatter) — data-visualisation slide types.
   // Added 2026-08-18: the pipeline previously had no chart primitives at all,
   // so decks whose gate demanded "~70% real data visualisation" could only ship
   // text and text-laid-out tables. Declaring one of these types is now the
   // supported way to satisfy that requirement.
+  // `chart` (animated SVG bar/line) is the generic README roadmap composition.
   chart?: {
-    // barCompare
-    items?: BarItem[];
+    // chart (animated SVG) + barCompare
+    kind?: ChartKind;
+    items?: Array<BarItem | ChartItem>;
     unit?: string;
     decimals?: number;
     // rangeSpan
@@ -323,6 +328,19 @@ const Main: React.FC<Metadata> = (meta) => {
                 brand={meta.brand}
                 title={slide.title ?? ""}
                 bullets={slide.bullets}
+              />
+            )}
+            {slide.type === "chart" && slide.chart?.items && (
+              <ChartSlide
+                slideNumber={slideNumber}
+                totalSlides={total}
+                title={slide.title ?? ""}
+                subtitle={slide.subtitle}
+                footnote={slide.footnote}
+                kind={slide.chart.kind}
+                items={slide.chart.items}
+                unit={slide.chart.unit}
+                decimals={slide.chart.decimals}
               />
             )}
             {slide.type === "barCompare" && slide.chart?.items && (
