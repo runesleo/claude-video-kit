@@ -43,6 +43,10 @@ npm run demo   # macOS + built-in say only; writes a new timestamped demo folder
 
 # npm scripts are thin wrappers — the underlying command works the same:
 #   node scripts/video-explainer.mjs demo --output /tmp/video-explainer-first-success
+#
+# Scaffold a new local project (brief + storyboard + script + review skeleton):
+#   npm run init -- my-video
+#   # or: node scripts/kit.mjs init my-video
 ```
 
 The no-key `demo` exercises this local clone's Remotion fallback **on macOS**. It uses the built-in `say` voice and script-timed captions, writes a new timestamped output folder, checks a 1080×1920 MP4, and **does not** perform final-artifact review or qualify the video for publication. For real `legacy_remotion` projects, first prepare a motion storyboard, then run `review` and `render`; `fix`, `block`, missing, or stale receipts stop rendering. The eleven pre-render checks are judged by an independent reviewer — the tool enforces the recorded process, not the truth of those judgments. Direct/agent-orchestrated strategies may skip legacy intermediate files but must pass final MP4 review and release gates.
@@ -243,7 +247,7 @@ need, skip the rest.
 
 **Tooling**
 - [ ] Web UI — non-coders can edit scripts in a browser
-- [ ] `kit init` CLI — scaffold new video projects without copying examples
+- [x] `kit init` CLI — scaffold new video projects without copying examples
 
 **API** (planned)
 - [ ] REST endpoint for render-as-a-service — POST a script, receive an MP4
