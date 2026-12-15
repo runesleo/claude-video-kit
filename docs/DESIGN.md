@@ -94,7 +94,8 @@ wrong problem. Pick the nearest existing size first.
 
 ## 3. Slide types
 
-The pipeline has **7 slide types**. Two tiers:
+The pipeline has core, rich, and chart slide types. Two primary tiers plus
+data-visualisation compositions:
 
 ### Core (minimal, generic)
 
@@ -112,6 +113,7 @@ The pipeline has **7 slide types**. Two tiers:
 | `table`     | `title`, `tableData: { headers, rows }`                                          | 3+ rows of comparison or metrics.              |
 | `formula`   | `title`, `formulaGroups: [{ label, tokens, color }]`                             | Decomposing a quantity into colored components.|
 | `transition`| `title`, `bullets?`, `bulletColor?`                                              | Chapter break or "now we're switching to ___". |
+| `chart`     | `title`, `chart: { items, kind?: "bar"\|"line", unit?, decimals? }`              | Generic animated SVG bar/line data chart.      |
 
 Rules:
 
